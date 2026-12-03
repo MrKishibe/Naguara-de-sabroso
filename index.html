@@ -56,9 +56,6 @@
                 <div class="collapse navbar-collapse" id="navbarCollapse">
                     <div class="navbar-nav ms-auto py-0 pe-4">
                         <a href="index.html" class="nav-item nav-link active">Inicio</a>
-                        <a href="about.html" class="nav-item nav-link">Nosotros</a>
-                        <a href="service.html" class="nav-item nav-link">Servicios</a>
-                        <a href="menu.html" class="nav-item nav-link">Menú</a>
                         <a href="contact.html" class="nav-item nav-link">Contacto</a>
                     </div>
                     <a href="menu.html" class="btn btn-primary py-2 px-4">VER MENÚ</a>
@@ -68,12 +65,12 @@
             <div class="container-xxl py-5 bg-dark hero-header mb-5">
                 <div class="container my-5 py-5">
                     <div class="row align-items-center g-5">
-                        <div class="col-lg-6 text-center text-lg-start">
-                            <h1 class="display-3 text-white animated slideInLeft">La diferencia se nota en el primer bocado</h1>
-                            <p class="text-white animated slideInLeft mb-4 pb-2">Disfruta de nuestras explosivas hamburguesas, pepitos gratinados, salchipapas, perros calientes y combos para compartir. ¡No nos hacemos responsables si no puedes parar!</p>
-                            <a href="menu.html" class="btn btn-primary py-sm-3 px-sm-5 me-3 animated slideInLeft">VER MENÚ</a>
+                        <div class="col-lg-7 text-center text-lg-start hero-copy">
+                            <h1 class="hero-title text-white animated fadeIn">La diferencia se nota en el primer bocado</h1>
+                            <p class="text-white animated fadeIn mb-4 pb-2">Disfruta de nuestras explosivas hamburguesas, pepitos gratinados, salchipapas, perros calientes y combos para compartir. ¡No nos hacemos responsables si no puedes parar!</p>
+                            <a href="menu.html" class="btn btn-primary py-sm-3 px-sm-5 me-3 animated fadeIn">VER MENÚ</a>
                         </div>
-                        <div class="col-lg-6 text-center text-lg-end overflow-hidden">
+                        <div class="col-lg-5 text-center text-lg-end overflow-hidden">
                             <img class="img-fluid" src="img/naguara-e-sabroso-logo.png" alt="Naguara de Sabroso">
                         </div>
                     </div>
@@ -87,7 +84,7 @@
         <div class="container-xxl py-5">
             <div class="container">
                 <div class="row g-4">
-                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
                         <div class="service-item rounded pt-3">
                             <div class="p-4">
                                 <i class="fa fa-3x fa-user-tie text-primary mb-4"></i>
@@ -96,7 +93,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
                         <div class="service-item rounded pt-3">
                             <div class="p-4">
                                 <i class="fa fa-3x fa-utensils text-primary mb-4"></i>
@@ -105,7 +102,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
                         <div class="service-item rounded pt-3">
                             <div class="p-4">
                                 <i class="fa fa-3x fa-cart-plus text-primary mb-4"></i>
@@ -114,7 +111,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
                         <div class="service-item rounded pt-3">
                             <div class="p-4">
                                 <i class="fa fa-3x fa-headset text-primary mb-4"></i>
@@ -177,13 +174,20 @@
                 <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
                     <h5 class="section-title ff-secondary text-center text-primary fw-normal">Nuestro Menú</h5>
                     <h1 class="mb-4">Sabores de <span class="text-primary">Naguara de Sabroso</span></h1>
-                    <div class="menu-note d-inline-block mb-5">Todos nuestros precios en $</div>
+                    <div class="menu-note d-inline-block mb-3" data-price-note>Todos nuestros precios en $</div>
+                    <div class="price-toggle-wrap">
+                        <div class="price-toggle" role="group" aria-label="Elegir moneda de los precios">
+                            <button type="button" class="price-toggle-btn active" data-price-currency="usd" aria-pressed="true">Precio $</button>
+                            <button type="button" class="price-toggle-btn" data-price-currency="bs" aria-pressed="false" disabled>Precio Bs</button>
+                        </div>
+                        <p class="price-rate mb-5" aria-live="polite">Consultando tasa oficial del dólar...</p>
+                    </div>
                 </div>
                 <div class="tab-class text-center wow fadeInUp" data-wow-delay="0.2s">
                     <ul class="nav nav-pills d-flex flex-wrap justify-content-center border-bottom mb-5">
                         <li class="nav-item">
                             <a class="d-flex align-items-center text-start mx-2 menu-tab active" data-bs-toggle="pill" href="#burgers">
-                                <i class="fa fa-hamburger fa-lg text-primary me-2"></i>
+                                <svg class="menu-tab-icon me-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.5" d="M4 10a8 6.5 0 0 1 16 0a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1m-.25 4.25c1.4 0 1.4-1 2.75-1s1.4 1 2.75 1s1.4-1 2.75-1s1.4 1 2.75 1s1.4-1 2.75-1s1.4 1 2.75 1"/><rect width="16" height="4" x="4" y="17.25" stroke-width="1.5" rx="1.75"/><path stroke-width="2" d="M9.5 7h.01m4.99 0h.01"/></g></svg>
                                 <div class="text-start">
                                     <h6 class="mt-n1 mb-0">Hamburguesas</h6>
                                 </div>
@@ -191,7 +195,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="d-flex align-items-center text-start mx-2 menu-tab" data-bs-toggle="pill" href="#perros">
-                                <i class="fa fa-hotdog fa-lg text-primary me-2"></i>
+                                <svg class="menu-tab-icon me-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect width="18.5" height="7.5" x="2.75" y="12.25" rx="3.75"/><path d="M3.5 9.5h17M7 16.75l1.25-1.5l1.25 1.5l1.25-1.5l1.25 1.5l1.25-1.5l1.25 1.5l1.25-1.5l1.25 1.5"/></g></svg>
                                 <div class="text-start">
                                     <h6 class="mt-n1 mb-0">Perros</h6>
                                 </div>
@@ -199,7 +203,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="d-flex align-items-center text-start mx-2 menu-tab" data-bs-toggle="pill" href="#pepitos">
-                                <i class="fa fa-bread-slice fa-lg text-primary me-2"></i>
+                                <svg class="menu-tab-icon me-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5.75 21.25h12.5a2 2 0 0 0 2-2v-5.6a1 1 0 0 0-.5-.87L5.25 4.45a1 1 0 0 0-1.5.87v13.93a2 2 0 0 0 2 2m-2-7h16.5"/><path d="m3.75 18.25l2.75-1.5l2.75 1.5l2.75-1.5l2.75 1.5l2.75-1.5l2.75 1.5"/></g></svg>
                                 <div class="text-start">
                                     <h6 class="mt-n1 mb-0">Pepitos</h6>
                                 </div>
@@ -207,7 +211,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="d-flex align-items-center text-start mx-2 menu-tab" data-bs-toggle="pill" href="#salchipapas">
-                                <i class="fa fa-utensils fa-lg text-primary me-2"></i>
+                                <svg class="menu-tab-icon me-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5 10.25h14l-1.5 9.25a2 2 0 0 1-2 1.75h-7a2 2 0 0 1-2-1.75Zm2.75 0l-.75-5m4 5V3m3 7.25L14.5 4m2.5 6.25l1-4.5"/><path d="M9.5 14.5c1.5 1 3.5 1 5 0"/></g></svg>
                                 <div class="text-start">
                                     <h6 class="mt-n1 mb-0">Salchipapas</h6>
                                 </div>
@@ -215,7 +219,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="d-flex align-items-center text-start mx-2 menu-tab" data-bs-toggle="pill" href="#tiras-pollo">
-                                <i class="fa fa-drumstick-bite fa-lg text-primary me-2"></i>
+                                <svg class="menu-tab-icon me-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4.25 20.75L16.48 7.6m3.27 13.15L7.52 7.6"/><circle cx="17.5" cy="6.5" r="1.5"/><circle cx="6.5" cy="6.5" r="1.5"/></g></svg>
                                 <div class="text-start">
                                     <h6 class="mt-n1 mb-0">Tiras de pollo</h6>
                                 </div>
@@ -223,7 +227,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="d-flex align-items-center text-start mx-2 menu-tab" data-bs-toggle="pill" href="#club-house">
-                                <i class="fa fa-cheese fa-lg text-primary me-2"></i>
+                                <svg class="menu-tab-icon me-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5.75 21.25h12.5a2 2 0 0 0 2-2v-5.6a1 1 0 0 0-.5-.87L5.25 4.45a1 1 0 0 0-1.5.87v13.93a2 2 0 0 0 2 2m-2-7h16.5"/><path d="m3.75 18.25l2.75-1.5l2.75 1.5l2.75-1.5l2.75 1.5l2.75-1.5l2.75 1.5"/></g></svg>
                                 <div class="text-start">
                                     <h6 class="mt-n1 mb-0">Club House</h6>
                                 </div>
@@ -231,7 +235,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="d-flex align-items-center text-start mx-2 menu-tab" data-bs-toggle="pill" href="#combos">
-                                <i class="fa fa-gift fa-lg text-primary me-2"></i>
+                                <svg class="menu-tab-icon me-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.5" d="M4.5 6.5a7.5 3.75 0 0 1 15 0a.75.75 0 0 1-.75.75H5.25a.75.75 0 0 1-.75-.75"/><path stroke-width="2" d="M9.5 5h.01m4.99 0h.01"/><rect width="17.5" height="7" x="3.25" y="9.5" stroke-width="1.5" rx="1.5"/><path stroke-width="1.5" d="M3.25 13h8.25l1.25 1.75L14 13h6.75"/><rect width="16" height="2.5" x="4" y="18.75" stroke-width="1.5" rx="1.25"/></g></svg>
                                 <div class="text-start">
                                     <h6 class="mt-n1 mb-0">Combos</h6>
                                 </div>
@@ -239,7 +243,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="d-flex align-items-center text-start mx-2 menu-tab" data-bs-toggle="pill" href="#adicionales">
-                                <i class="fa fa-coffee fa-lg text-primary me-2"></i>
+                                <svg class="menu-tab-icon me-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect width="12" height="16" x="6" y="5.25" rx="2.25"/><path d="M8.5 2.75h7M6 14q3-2.25 6 0c3 2.25 4 1.5 6 0"/></g></svg>
                                 <div class="text-start">
                                     <h6 class="mt-n1 mb-0">Adicionales</h6>
                                 </div>
@@ -251,8 +255,8 @@
                             <h3 class="menu-category-title text-start mb-4">HAMBURGUESAS</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Sencilla" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Sencilla" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Sencilla</span>
@@ -263,8 +267,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Especial" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Especial" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Especial</span>
@@ -275,8 +279,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Pollo Sencilla" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Pollo Sencilla" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Pollo Sencilla</span>
@@ -287,8 +291,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Pollo Especial" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Pollo Especial" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Pollo Especial</span>
@@ -299,8 +303,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Pollo Crispy" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Pollo Crispy" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Pollo Crispy</span>
@@ -311,8 +315,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Chuletón" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Chuletón" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Chuletón</span>
@@ -323,8 +327,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Mixta" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Mixta" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Mixta</span>
@@ -335,8 +339,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Doble Todo" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Doble Todo" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Doble Todo</span>
@@ -347,8 +351,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Triple" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Triple" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Triple</span>
@@ -359,8 +363,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Galáctica Gratinada" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Hamburguesa.png" alt="Hamburguesa Galáctica Gratinada" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Hamburguesa Galáctica Gratinada</span>
@@ -376,8 +380,8 @@
                             <h3 class="menu-category-title text-start mb-4">PERROS CALIENTES</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/PerroCaliente.png" alt="Perros Calientes 2 Grandes" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/PerroCaliente.png" alt="Perros Calientes 2 Grandes" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Perros Calientes 2 Grandes</span>
@@ -388,8 +392,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/PerroCaliente.png" alt="Perro con Papas Naturales" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/PerroCaliente.png" alt="Perro con Papas Naturales" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Perro con Papas Naturales</span>
@@ -400,8 +404,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/PerroCaliente.png" alt="Perro Trimagnético" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/PerroCaliente.png" alt="Perro Trimagnético" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Perro Trimagnético</span>
@@ -412,8 +416,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/PerroCaliente.png" alt="Pepiperro" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/PerroCaliente.png" alt="Pepiperro" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Pepiperro</span>
@@ -429,8 +433,8 @@
                             <h3 class="menu-category-title text-start mb-4">PEPITOS</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Pepito.jpg" alt="Pepito Sencillo" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Pepito.jpg" alt="Pepito Sencillo" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Pepito Sencillo</span>
@@ -441,8 +445,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Pepito.jpg" alt="Pepito Gratinado Pequeño" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Pepito.jpg" alt="Pepito Gratinado Pequeño" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Pepito Gratinado Pequeño</span>
@@ -453,8 +457,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Pepito.jpg" alt="Pepito Trifásico" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Pepito.jpg" alt="Pepito Trifásico" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Pepito Trifásico</span>
@@ -465,8 +469,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Pepito.jpg" alt="Pepito Trimagnético Gratinado Grande" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Pepito.jpg" alt="Pepito Trimagnético Gratinado Grande" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Pepito Trimagnético Gratinado Grande</span>
@@ -482,8 +486,8 @@
                             <h3 class="menu-category-title text-start mb-4">SALCHIPAPAS SENCILLAS</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/salchipapa.png" alt="Salchipapa Sencilla 1 Persona (Opción 1)" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/salchipapa.png" alt="Salchipapa Sencilla 1 Persona (Opción 1)" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Salchipapa Sencilla 1 Persona (Opción 1)</span>
@@ -494,8 +498,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/salchipapa.png" alt="Salchipapa Sencilla 1 Persona (Opción 2)" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/salchipapa.png" alt="Salchipapa Sencilla 1 Persona (Opción 2)" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Salchipapa Sencilla 1 Persona (Opción 2)</span>
@@ -509,8 +513,8 @@
                             <h3 class="menu-category-title text-start mb-4 mt-5">SALCHIPAPAS GRATINADAS</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Salchipapagratinada.jpg" alt="Salchipapa Gratinada 2 Personas" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Salchipapagratinada.jpg" alt="Salchipapa Gratinada 2 Personas" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Salchipapa Gratinada 2 Personas</span>
@@ -521,8 +525,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Salchipapagratinada.jpg" alt="Salchipapa Gratinada 4 Personas" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Salchipapagratinada.jpg" alt="Salchipapa Gratinada 4 Personas" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Salchipapa Gratinada 4 Personas</span>
@@ -533,8 +537,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Salchipapagratinada.jpg" alt="Salchipapa Gratinada 7 Personas" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Salchipapagratinada.jpg" alt="Salchipapa Gratinada 7 Personas" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Salchipapa Gratinada 7 Personas</span>
@@ -550,8 +554,8 @@
                             <h3 class="menu-category-title text-start mb-4">TIRAS DE POLLO</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/tiras de pollo.jpg" alt="Tiras de Pollo 2 Personas" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/tiras de pollo.jpg" alt="Tiras de Pollo 2 Personas" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Tiras de Pollo 2 Personas</span>
@@ -562,8 +566,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/tiras de pollo.jpg" alt="Tiras de Pollo 3 Personas" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/tiras de pollo.jpg" alt="Tiras de Pollo 3 Personas" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Tiras de Pollo 3 Personas</span>
@@ -574,8 +578,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/tiras de pollo.jpg" alt="Tiras de Pollo 4 Personas" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/tiras de pollo.jpg" alt="Tiras de Pollo 4 Personas" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Tiras de Pollo 4 Personas</span>
@@ -586,8 +590,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/tiras de pollo.jpg" alt="Tiras de Pollo 6 Personas" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/tiras de pollo.jpg" alt="Tiras de Pollo 6 Personas" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Tiras de Pollo 6 Personas</span>
@@ -603,8 +607,8 @@
                             <h3 class="menu-category-title text-start mb-4">CLUB HOUSE</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/ClubHouse.png" alt="Club House Normal" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/ClubHouse.png" alt="Club House Normal" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Club House Normal</span>
@@ -615,8 +619,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/ClubHouse.png" alt="Club House Especial + Refresco 1L" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/ClubHouse.png" alt="Club House Especial + Refresco 1L" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Club House Especial + Refresco 1L</span>
@@ -632,8 +636,8 @@
                             <h3 class="menu-category-title text-start mb-4">COMBOS</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Combo3hamburguesas.jpg" alt="Combo 3 Burgers" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Combo3hamburguesas.jpg" alt="Combo 3 Burgers" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Combo 3 Burgers</span>
@@ -644,8 +648,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Combo6hamburguesas.jpg" alt="Combo 6 Burgers de Pollo + Papas Naturales y Refresco de Litro" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Combo6hamburguesas.jpg" alt="Combo 6 Burgers de Pollo + Papas Naturales y Refresco de Litro" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Combo 6 Burgers de Pollo + Papas Naturales y Refresco de Litro</span>
@@ -656,8 +660,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Combo3pepitosMixtos.jpg" alt="Combo 3 Pepitos Mixto + Papas Naturales y Refresco de Litro" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Combo3pepitosMixtos.jpg" alt="Combo 3 Pepitos Mixto + Papas Naturales y Refresco de Litro" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Combo 3 Pepitos Mixto + Papas Naturales y Refresco de Litro</span>
@@ -668,8 +672,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/Pepito.jpg" alt="Combo 3 Pepitos Gratinados + Papas Naturales y Refresco de Litro" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/Pepito.jpg" alt="Combo 3 Pepitos Gratinados + Papas Naturales y Refresco de Litro" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Combo 3 Pepitos Gratinados + Papas Naturales y Refresco de Litro</span>
@@ -680,8 +684,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/PerroCaliente.png" alt="Combo 3 Perros + 3 Burgers y Refresco de Litro" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/PerroCaliente.png" alt="Combo 3 Perros + 3 Burgers y Refresco de Litro" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Combo 3 Perros + 3 Burgers y Refresco de Litro</span>
@@ -697,8 +701,8 @@
                             <h3 class="menu-category-title text-start mb-4">ADICIONALES</h3>
                             <div class="row g-4">
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/refrescos.jpg" alt="Refresco 1L" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/refrescos.jpg" alt="Refresco 1L" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Refresco 1L</span>
@@ -709,8 +713,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/refrescos.jpg" alt="Refresco 1.5L" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/refrescos.jpg" alt="Refresco 1.5L" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Refresco 1.5L</span>
@@ -721,8 +725,8 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="menu-item">
-                                        <img src="img/racion de papas.jpg" alt="Ración de Papas" class="menu-image" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal" loading="lazy">
+                                    <div class="menu-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#menuImageModal">
+                                        <img src="img/racion de papas.jpg" alt="Ración de Papas" loading="lazy">
                                         <div class="w-100 text-start">
                                             <h5 class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
                                                 <span class="menu-name">Ración de Papas</span>
@@ -775,8 +779,6 @@
         <!-- Footer End -->
 
 
-        <!-- Back to Top -->
-        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
     </div>
 
     <!-- Menu Image Modal -->

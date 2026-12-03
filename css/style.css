@@ -1,9 +1,11 @@
 /********** Template CSS **********/
 :root {
-    --primary: #E11D1D;
-    --accent: #FFD100;
+    --primary: #C62828;
+    --primary-soft: #F6E4E4;
+    --accent: #E8B923;
+    --accent-soft: #FBF0D4;
     --light: #FFFDF5;
-    --dark: #5C0A0A;
+    --dark: #4A0B0B;
 }
 
 .ff-secondary {
@@ -18,13 +20,6 @@
     font-weight: 700 !important;
 }
 
-.back-to-top {
-    position: fixed;
-    display: none;
-    right: 45px;
-    bottom: 45px;
-    z-index: 99;
-}
 
 
 /*** Spinner ***/
@@ -97,7 +92,7 @@
 
 .navbar-dark .navbar-nav .nav-link:hover,
 .navbar-dark .navbar-nav .nav-link.active {
-    color: var(--primary) !important;
+    color: var(--accent) !important;
 }
 
 .navbar-dark .navbar-brand img {
@@ -105,10 +100,28 @@
     transition: .5s;
 }
 
+.navbar-dark {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    background: var(--dark) !important;
+    border-bottom: 2px solid rgba(232, 185, 35, .55);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+}
+
+body {
+    padding-top: 64px;
+}
+
 @media (max-width: 991.98px) {
     .navbar-dark .navbar-collapse {
         margin-top: 15px;
-        border-top: 1px solid rgba(255, 255, 255, .1)
+        padding-bottom: 15px;
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
     }
 
     .navbar-dark .navbar-nav .nav-link {
@@ -123,26 +136,36 @@
 
 @media (min-width: 992px) {
     body {
-        padding-top: 94px;
-    }
-
-    .navbar-dark {
-        position: fixed;
-        width: 100%;
-        top: 0;
-        left: 0;
-        z-index: 999;
-        background: var(--dark) !important;
+        padding-top: 90px;
     }
 }
 
 
 /*** Hero Header ***/
 .hero-header {
-    background: linear-gradient(rgba(92, 10, 10, .94), rgba(92, 10, 10, .94));
+    background: linear-gradient(rgba(74, 11, 11, .95), rgba(74, 11, 11, .95));
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+@media (min-width: 992px) {
+    .hero-copy {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
 }
 
 .breadcrumb-item + .breadcrumb-item::before {
@@ -186,7 +209,10 @@
 
 /*** Service ***/
 .service-item {
-    box-shadow: 0 0 45px rgba(0, 0, 0, .08);
+    height: 100%;
+    background: #FFFFFF;
+    border: 1px solid rgba(198, 40, 40, .08);
+    box-shadow: 0 0 45px rgba(0, 0, 0, .06);
     transition: .5s;
 }
 
@@ -458,7 +484,7 @@
 
 /*** Naguara de Sabroso - Tema rojo, amarillo y blanco ***/
 body {
-    color: #3D0606;
+    color: #3A2C2C;
 }
 
 a {
@@ -477,6 +503,8 @@ a:hover {
 .btn.btn-primary:hover,
 .btn.btn-primary:focus {
     color: #FFFFFF;
+    background: #A31F1F;
+    border-color: #A31F1F;
 }
 
 .btn.btn-outline-primary {
@@ -515,7 +543,7 @@ a:hover {
 }
 
 .hero-header {
-    background: linear-gradient(rgba(92, 10, 10, .94), rgba(92, 10, 10, .94));
+    background: linear-gradient(rgba(74, 11, 11, .95), rgba(74, 11, 11, .95));
 }
 
 .navbar-brand h1 {
@@ -547,15 +575,28 @@ a:hover {
 
 .nav-pills .menu-tab {
     border-radius: 999px;
-    padding: 10px 16px !important;
+    padding: 8px 16px !important;
     margin-bottom: 16px;
     background: var(--light);
-    border: 1px solid rgba(225, 29, 29, .18);
+    border: 1px solid rgba(198, 40, 40, .18);
     transition: .25s;
 }
 
+.menu-tab-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--primary);
+    transition: color .25s;
+}
+
+.nav-pills .menu-tab.active .menu-tab-icon {
+    color: #FFFFFF;
+}
+
 .nav-pills .menu-tab:hover {
-    background: #FFE9A8;
+    background: var(--accent-soft);
+    border-color: rgba(198, 40, 40, .35);
 }
 
 .nav-pills .menu-tab.active {
@@ -584,10 +625,10 @@ a:hover {
     gap: 14px;
     padding: 14px;
     background: #FFFFFF;
-    border: 1px solid rgba(225, 29, 29, .14);
+    border: 1px solid rgba(198, 40, 40, .14);
     border-left: 4px solid var(--primary);
     border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(92, 10, 10, .07);
+    box-shadow: 0 5px 20px rgba(74, 11, 11, .07);
     transition: .25s;
 }
 
@@ -595,7 +636,7 @@ a:hover {
     transform: translateY(-3px);
     border-color: var(--accent);
     border-left-color: var(--primary);
-    box-shadow: 0 14px 28px rgba(92, 10, 10, .16);
+    box-shadow: 0 14px 28px rgba(74, 11, 11, .14);
 }
 
 .menu-item img {
@@ -608,7 +649,7 @@ a:hover {
 }
 
 .menu-item h5 {
-    border-bottom: 1px dashed rgba(225, 29, 29, .3);
+    border-bottom: 1px dashed rgba(198, 40, 40, .28);
     gap: 10px;
 }
 
@@ -625,17 +666,72 @@ a:hover {
 }
 
 .menu-desc {
-    color: #6B4A4A;
+    color: #746565;
     font-size: .9rem;
     line-height: 1.45;
 }
 
 .menu-note {
-    background: var(--accent);
+    background: var(--accent-soft);
     color: var(--dark);
+    border: 1px solid rgba(232, 185, 35, .6);
     border-radius: 10px;
     padding: 12px 18px;
     font-weight: 700;
+}
+
+.price-toggle-wrap {
+    margin-top: .75rem;
+}
+
+.price-toggle {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: #FFFFFF;
+    border: 1px solid rgba(198, 40, 40, .18);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(74, 11, 11, .06);
+}
+
+.price-toggle-btn {
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: .875rem;
+    line-height: 1;
+    padding: 9px 18px;
+    border-radius: 999px;
+    transition: .25s;
+}
+
+.price-toggle-btn:hover:not(:disabled):not(.active) {
+    background: var(--accent-soft);
+}
+
+.price-toggle-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.price-toggle-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.price-rate {
+    margin-top: .5rem;
+    margin-bottom: 0;
+    color: #746565;
+    font-size: .82rem;
+}
+
+@media (max-width: 575.98px) {
+    .price-toggle-btn {
+        padding: 8px 14px;
+        font-size: .8rem;
+    }
 }
 
 @media (max-width: 575.98px) {
@@ -643,6 +739,11 @@ a:hover {
         width: 100%;
         justify-content: flex-start;
         margin-bottom: 8px;
+    }
+
+    .menu-tab-icon {
+        width: 22px;
+        height: 22px;
     }
 
     .menu-item {
@@ -664,7 +765,11 @@ a:hover {
     cursor: zoom-in;
 }
 
-.menu-image:focus-visible {
+.menu-item[data-bs-toggle="modal"] {
+    cursor: pointer;
+}
+
+.menu-item:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
@@ -672,4 +777,25 @@ a:hover {
 #menuImageModalImg {
     max-height: 70vh;
     object-fit: contain;
+}
+@media (max-width: 767.98px) {
+    .service-item .p-4 {
+        padding: 1.15rem !important;
+    }
+
+    .service-item i {
+        font-size: 2rem !important;
+        margin-bottom: .75rem !important;
+    }
+
+    .service-item h5 {
+        font-size: 1.05rem;
+        margin-bottom: .5rem;
+    }
+
+    .service-item p {
+        font-size: .875rem;
+        line-height: 1.5;
+        margin-bottom: 0;
+    }
 }
