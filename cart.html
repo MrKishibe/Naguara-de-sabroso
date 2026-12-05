@@ -121,18 +121,66 @@
                                 </div>
                                 <p class="cart-total-secondary mb-1" data-cart-total-secondary></p>
                                 <p class="cart-rate-note mb-3" data-cart-rate-note></p>
-                                <p class="fw-bold mb-2">Tipo de pedido</p>
-                                <div class="cart-delivery-options mb-2" role="group" aria-label="Tipo de pedido">
-                                    <button type="button" class="cart-delivery-btn active" data-cart-delivery="delivery" aria-pressed="true">
-                                        <i class="fa fa-motorcycle me-2" aria-hidden="true"></i>Delivery
+                                <div class="checkout-fields">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold mb-1" for="customerName">Nombre del cliente</label>
+                                        <input type="text" class="form-control" id="customerName" data-cart-name maxlength="60" placeholder="Tu nombre" autocomplete="name">
+                                    </div>
+
+                                    <div class="checkout-local-box mb-3" data-cart-local-box>
+                                        <label class="checkout-check">
+                                            <input type="checkbox" id="isAtLocal" data-cart-at-local>
+                                            <span>Estoy en el local</span>
+                                        </label>
+                                        <div class="mt-2" data-cart-table-wrap hidden>
+                                            <label class="form-label fw-bold mb-1" for="tableNumber">Número de mesa</label>
+                                            <input type="text" class="form-control" id="tableNumber" data-cart-table maxlength="20" placeholder="Ej: 4" inputmode="numeric">
+                                        </div>
+                                    </div>
+
+                                    <p class="fw-bold mb-2">Tipo de pedido</p>
+                                    <div class="cart-delivery-options mb-2" role="group" aria-label="Tipo de pedido">
+                                        <button type="button" class="cart-delivery-btn active" data-cart-delivery="delivery" aria-pressed="true">
+                                            <i class="fa fa-motorcycle me-2" aria-hidden="true"></i>Delivery
+                                        </button>
+                                        <button type="button" class="cart-delivery-btn" data-cart-delivery="pickup" aria-pressed="false">
+                                            <i class="fa fa-store me-2" aria-hidden="true"></i>Para recoger
+                                        </button>
+                                    </div>
+                                    <p class="cart-delivery-note mb-3" data-cart-delivery-note><i class="fa fa-info-circle me-1" aria-hidden="true"></i>Se cobrará una pequeña diferencia para el delivery.</p>
+
+                                    <button type="button" class="btn btn-outline-primary w-100 payment-web-btn mb-3" data-toggle-payment-details aria-expanded="false">
+                                        <i class="fa fa-credit-card me-2" aria-hidden="true"></i>Pagar desde la página web
                                     </button>
-                                    <button type="button" class="cart-delivery-btn" data-cart-delivery="pickup" aria-pressed="false">
-                                        <i class="fa fa-store me-2" aria-hidden="true"></i>Para recoger
-                                    </button>
+                                    <div class="payment-details-card mb-3" data-payment-details hidden>
+                                        <p class="payment-details-title">Elige tu método de pago</p>
+                                        <div class="payment-methods mb-3" role="group" aria-label="Método de pago">
+                                            <label class="payment-method-option">
+                                                <input type="radio" name="paymentMethod" value="Pago móvil" data-cart-payment checked>
+                                                <span>Pago móvil</span>
+                                            </label>
+                                            <label class="payment-method-option">
+                                                <input type="radio" name="paymentMethod" value="Transferencia" data-cart-payment>
+                                                <span>Transferencia</span>
+                                            </label>
+                                        </div>
+                                        <pre class="payment-details-text mb-3" data-payment-details-text>Pagos en Bs (pago móvil)
+Banco: Bancamiga
+Teléfono: 04264519849
+CI: 30529022</pre>
+                                        <button type="button" class="copy-btn copy-btn-block mb-3" data-copy-payment>
+                                            <i class="fa fa-copy me-1" aria-hidden="true"></i>Copiar datos de pago
+                                        </button>
+                                        <div data-cart-proof-wrap>
+                                            <label class="form-label fw-bold mb-1" for="paymentReference">Número de comprobante / referencia</label>
+                                            <input type="text" class="form-control" id="paymentReference" data-cart-reference maxlength="40" placeholder="Ej: 12345678">
+                                        </div>
+                                        <p class="payment-details-hint mb-0 mt-2">Pago móvil: teléfono, cédula y banco. Transferencia: número de cuenta, banco y cédula.</p>
+                                    </div>
+
+                                    <label class="form-label fw-bold mb-1" for="cartPageNote">Nota para el pedido (opcional)</label>
+                                    <textarea class="form-control" id="cartPageNote" data-cart-note rows="3" maxlength="240" placeholder="Ej: sin cebolla, salsa aparte..."></textarea>
                                 </div>
-                                <p class="cart-delivery-note mb-3" data-cart-delivery-note><i class="fa fa-info-circle me-1" aria-hidden="true"></i>El delivery tiene un costo adicional.</p>
-                                <label class="form-label fw-bold mb-1" for="cartPageNote">Nota para el pedido (opcional)</label>
-                                <textarea class="form-control" id="cartPageNote" data-cart-note rows="3" maxlength="240" placeholder="Ej: sin cebolla, salsa aparte..."></textarea>
                                 <button type="button" class="btn btn-primary w-100 py-3 mt-3" data-cart-whatsapp>
                                     <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Pedir por WhatsApp
                                 </button>

@@ -276,8 +276,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const whatsappButton = root ? root.querySelector('[data-cart-whatsapp]') : null;
     const clearButton = root ? root.querySelector('[data-cart-clear]') : null;
     const noteInput = root ? root.querySelector('[data-cart-note]') : null;
+    const nameInput = root ? root.querySelector('[data-cart-name]') : null;
+    const atLocalBox = root ? root.querySelector('[data-cart-local-box]') : null;
+    const atLocalInput = root ? root.querySelector('[data-cart-at-local]') : null;
+    const tableWrap = root ? root.querySelector('[data-cart-table-wrap]') : null;
+    const tableInput = root ? root.querySelector('[data-cart-table]') : null;
+    const referenceInput = root ? root.querySelector('[data-cart-reference]') : null;
+    const proofWrap = root ? root.querySelector('[data-cart-proof-wrap]') : null;
+    const paymentDetails = root ? root.querySelector('[data-payment-details]') : null;
+    const paymentDetailsText = root ? root.querySelector('[data-payment-details-text]') : null;
+    const paymentToggleBtn = root ? root.querySelector('[data-toggle-payment-details]') : null;
     const modalElement = document.getElementById('menuImageModal');
     const modalAdd = document.querySelector('[data-modal-add]');
+    let showPaymentDetails = false;
     const STORAGE_KEY = 'naguara.cart.v1';
     const DELIVERY_KEY = 'naguara.cart.delivery';
     const WHATSAPP_NUMBER = '584264519849';
@@ -519,6 +530,8 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-cart-delivery-note]').forEach(function (note) {
             note.hidden = deliveryMode !== 'delivery';
         });
+
+        syncCheckoutFields();
     }
 
     function addProduct(product) {
@@ -636,6 +649,58 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    function getPaymentMethod() {
+        const checked = root ? root.querySelector('[data-cart-payment]:checked') : null;
+        return checked ? checked.value : 'Pago móvil';
+    }
+
+    function getPaymentCopyText(payment) {
+        if (payment === 'Transferencia') {
+            return [
+                'Pagos en Bs (transferencia)',
+                'Banco: Bancamiga',
+                'Número de cuenta: 01720301163015442662',
+                'CI: 30529022'
+            ].join('\n');
+        }
+
+        return [
+            'Pagos en Bs (pago móvil)',
+            'Banco: Bancamiga',
+            'Teléfono: 04264519849',
+            'CI: 30529022'
+        ].join('\n');
+    }
+
+    function syncCheckoutFields() {
+        const isDelivery = deliveryMode === 'delivery';
+        if (atLocalBox) atLocalBox.hidden = isDelivery;
+        if (isDelivery && atLocalInput) atLocalInput.checked = false;
+
+        const atLocal = !!(atLocalInput && atLocalInput.checked && !isDelivery);
+        if (tableWrap) tableWrap.hidden = !atLocal;
+        if (tableInput) tableInput.disabled = !atLocal;
+
+        const payment = getPaymentMethod();
+        if (proofWrap) proofWrap.hidden = false;
+        if (referenceInput) referenceInput.disabled = false;
+
+        if (paymentDetailsText) {
+            paymentDetailsText.textContent = getPaymentCopyText(payment);
+        }
+
+        if (paymentDetails) {
+            paymentDetails.hidden = !showPaymentDetails;
+        }
+        if (paymentToggleBtn) {
+            paymentToggleBtn.hidden = false;
+            paymentToggleBtn.innerHTML = showPaymentDetails
+                ? '<i class="fa fa-eye-slash me-2" aria-hidden="true"></i>Ocultar datos de pago'
+                : '<i class="fa fa-credit-card me-2" aria-hidden="true"></i>Pagar desde la página web';
+            paymentToggleBtn.setAttribute('aria-expanded', showPaymentDetails ? 'true' : 'false');
+        }
+    }
+
     function buildWhatsAppMessage() {
         const lines = ['¡Hola, Naguara de Sabroso! Quiero hacer este pedido:', ''];
 
@@ -643,7 +708,25 @@ document.addEventListener('DOMContentLoaded', function () {
             lines.push('• ' + item.qty + ' x ' + item.name);
         });
 
-        lines.push('', 'Tipo de pedido: ' + (deliveryMode === 'pickup' ? 'Para recoger' : 'Delivery'));
+        const customerName = nameInput ? nameInput.value.trim() : '';
+        if (customerName) {
+            lines.push('', 'Cliente: ' + customerName);
+        }
+
+        const atLocal = !!(atLocalInput && atLocalInput.checked);
+        const table = tableInput ? tableInput.value.trim() : '';
+        if (atLocal) {
+            lines.push('Estoy en el local: Sí');
+            if (table) lines.push('Mesa: ' + table);
+        }
+
+        lines.push('Tipo de pedido: ' + (deliveryMode === 'pickup' ? 'Para recoger' : 'Delivery'));
+
+        const payment = getPaymentMethod();
+        lines.push('Método de pago: ' + payment);
+
+        const reference = referenceInput ? referenceInput.value.trim() : '';
+        if (reference) lines.push('Comprobante/Referencia: ' + reference);
 
         const note = noteInput ? noteInput.value.trim() : '';
         if (note) {
@@ -708,6 +791,14 @@ document.addEventListener('DOMContentLoaded', function () {
             window.open(url, '_blank', 'noopener');
             cart = [];
             if (noteInput) noteInput.value = '';
+            if (nameInput) nameInput.value = '';
+            if (atLocalInput) atLocalInput.checked = false;
+            if (tableInput) tableInput.value = '';
+            if (referenceInput) referenceInput.value = '';
+            const defaultPayment = root ? root.querySelector('[data-cart-payment][value="Pago móvil"]') : null;
+            if (defaultPayment) defaultPayment.checked = true;
+            showPaymentDetails = false;
+            syncCheckoutFields();
             saveCart();
             renderCart();
         });
@@ -722,6 +813,63 @@ document.addEventListener('DOMContentLoaded', function () {
             renderCart();
         });
     });
+
+    if (atLocalInput) {
+        atLocalInput.addEventListener('change', syncCheckoutFields);
+    }
+
+    document.querySelectorAll('[data-cart-payment]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            syncCheckoutFields();
+        });
+    });
+
+    if (paymentToggleBtn) {
+        paymentToggleBtn.addEventListener('click', function () {
+            showPaymentDetails = !showPaymentDetails;
+            syncCheckoutFields();
+        });
+    }
+
+    document.querySelectorAll('[data-copy-payment]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+            const value = getPaymentCopyText(getPaymentMethod());
+            if (!value) return;
+            let copied = false;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(value);
+                    copied = true;
+                }
+            } catch (error) {
+                copied = false;
+            }
+
+            if (!copied) {
+                const temp = document.createElement('textarea');
+                temp.value = value;
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'absolute';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    copied = document.execCommand('copy');
+                } catch (error) {
+                    copied = false;
+                }
+                document.body.removeChild(temp);
+            }
+
+            const original = button.textContent;
+            button.textContent = copied ? 'Copiado' : 'No se pudo';
+            window.setTimeout(function () {
+                button.textContent = original;
+            }, 1400);
+        });
+    });
+
+    syncCheckoutFields();
 
     setupAddButtons();
     setupProductModals();
