@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Naguara de Sabroso | Carrito</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="img/naguara-e-sabroso-logo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="page-skeleton" aria-label="Cargando" role="status">
+                <img src="img/naguara-e-sabroso-logo.png" alt="Naguara de Sabroso" class="page-skeleton-logo" width="132" height="132">
+                <div class="skeleton-brand">Naguara de Sabroso</div>
+                <div class="skeleton-line skeleton-line-lg"></div>
+                <div class="skeleton-line skeleton-line-md"></div>
+                <div class="skeleton-line skeleton-line-sm"></div>
+                <div class="skeleton-cards" aria-hidden="true">
+                    <div class="skeleton-card"><div class="skeleton-circle"></div><div class="skeleton-card-lines"><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-circle"></div><div class="skeleton-card-lines"><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div>
+                </div>
+                <span class="sr-only">Cargando...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-xxl position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5 py-3 py-lg-0">
+                <a href="index.html" class="navbar-brand p-0">
+                    <h1 class="text-white m-0 fs-3">Naguara de Sabroso</h1>
+
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0 pe-4">
+                        <a href="index.html" class="nav-item nav-link">Inicio</a>
+                        <a href="contact.html" class="nav-item nav-link">Contacto</a>
+                        <a href="cart.html" class="nav-item nav-link cart-nav-link active">Carrito <span class="cart-nav-count" data-cart-count hidden>0</span></a>
+                    </div>
+                    <a href="menu.html" class="btn btn-primary py-2 px-4">VER MENÚ</a>
+                </div>
+            </nav>
+
+            <div class="container-xxl py-5 bg-dark hero-header mb-5">
+                <div class="container my-4 py-4">
+                    <div class="hero-page-brand">
+                        <div class="text-center text-lg-start">
+                            <span class="hero-kicker">Naguara de Sabroso</span>
+                            <h1 class="display-3 text-white mb-0 animated slideInDown">Tu Carrito</h1>
+                        </div>
+                        <div class="hero-page-logo-frame animated fadeIn">
+                            <img class="hero-page-logo" src="img/naguara-e-sabroso-logo.png" alt="Naguara de Sabroso">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Navbar & Hero End -->
+
+
+        <!-- Cart Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div data-cart-root>
+                    <div class="cart-page-empty text-center" data-cart-empty>
+                        <i class="fa fa-shopping-basket fa-4x text-primary mb-4" aria-hidden="true"></i>
+                        <h2 class="mb-2">Tu carrito está vacío</h2>
+                        <p class="text-muted mb-4">Agrega productos desde nuestro menú y arma tu pedido.</p>
+                        <a href="menu.html" class="btn btn-primary py-3 px-5">VER MENÚ</a>
+                    </div>
+
+                    <div class="row g-4 d-none" data-cart-content>
+                        <div class="col-lg-7">
+                            <div class="cart-page-panel h-100">
+                                <div class="cart-page-panel-head">
+                                    <h2 class="h4 mb-0">Productos</h2>
+                                    <a href="menu.html" class="cart-continue-link">Seguir comprando <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                                </div>
+                                <div data-cart-items></div>
+                                <button type="button" class="btn btn-link text-danger cart-clear mt-3 px-0" data-cart-clear>Vaciar carrito</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="cart-page-panel cart-page-summary h-100">
+                                <h2 class="h4 mb-3">Resumen del pedido</h2>
+                                <div class="price-toggle-wrap mb-3">
+                                    <div class="price-toggle" role="group" aria-label="Elegir moneda de los precios">
+                                        <button type="button" class="price-toggle-btn active" data-price-currency="usd" aria-pressed="true">Precio $</button>
+                                        <button type="button" class="price-toggle-btn" data-price-currency="bs" aria-pressed="false" disabled>Precio Bs</button>
+                                    </div>
+                                </div>
+                                <div class="cart-total-row">
+                                    <span>Total</span>
+                                    <strong data-cart-total></strong>
+                                </div>
+                                <p class="cart-total-secondary mb-1" data-cart-total-secondary></p>
+                                <p class="cart-rate-note mb-3" data-cart-rate-note></p>
+                                <p class="fw-bold mb-2">Tipo de pedido</p>
+                                <div class="cart-delivery-options mb-2" role="group" aria-label="Tipo de pedido">
+                                    <button type="button" class="cart-delivery-btn active" data-cart-delivery="delivery" aria-pressed="true">
+                                        <i class="fa fa-motorcycle me-2" aria-hidden="true"></i>Delivery
+                                    </button>
+                                    <button type="button" class="cart-delivery-btn" data-cart-delivery="pickup" aria-pressed="false">
+                                        <i class="fa fa-store me-2" aria-hidden="true"></i>Para recoger
+                                    </button>
+                                </div>
+                                <p class="cart-delivery-note mb-3" data-cart-delivery-note><i class="fa fa-info-circle me-1" aria-hidden="true"></i>El delivery tiene un costo adicional.</p>
+                                <label class="form-label fw-bold mb-1" for="cartPageNote">Nota para el pedido (opcional)</label>
+                                <textarea class="form-control" id="cartPageNote" data-cart-note rows="3" maxlength="240" placeholder="Ej: sin cebolla, salsa aparte..."></textarea>
+                                <button type="button" class="btn btn-primary w-100 py-3 mt-3" data-cart-whatsapp>
+                                    <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Pedir por WhatsApp
+                                </button>
+                                <p class="cart-page-help">Al continuar, se abrirá WhatsApp con el detalle de tu pedido para que lo envíes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Cart End -->
+
+
+        <!-- Footer Start -->
+        <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Empresa</h4>
+                        <a class="btn btn-link" href="about.html">Sobre Nosotros</a>
+                        <a class="btn btn-link" href="contact.html">Contacto</a>
+                        <a class="btn btn-link" href="menu.html">Menú</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Contacto</h4>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i><a href="https://maps.app.goo.gl/aAKe7GAr6T2o4GuF9" target="_blank" class="text-light">Ver ubicación en el mapa</a></p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+584264519849</p>
+                        <p class="mb-2"><i class="fa fa-comments me-3"></i><a href="https://wa.me/584264519849" target="_blank" class="text-light">Escríbenos por WhatsApp</a></p>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Horarios</h4>
+                        <h5 class="text-light fw-normal">lunes a domingo</h5>
+                        <p>07PM - 12AM</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

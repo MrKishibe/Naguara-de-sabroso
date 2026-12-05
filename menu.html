@@ -29,9 +29,18 @@
 
 <body>
     <div class="container-xxl bg-white p-0">
-        <!-- Spinner Start -->
+                <!-- Spinner Start -->
         <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <div class="page-skeleton" aria-label="Cargando" role="status">
+                <img src="img/naguara-e-sabroso-logo.png" alt="Naguara de Sabroso" class="page-skeleton-logo" width="132" height="132">
+                <div class="skeleton-brand">Naguara de Sabroso</div>
+                <div class="skeleton-line skeleton-line-lg"></div>
+                <div class="skeleton-line skeleton-line-md"></div>
+                <div class="skeleton-line skeleton-line-sm"></div>
+                <div class="skeleton-cards" aria-hidden="true">
+                    <div class="skeleton-card"><div class="skeleton-circle"></div><div class="skeleton-card-lines"><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-circle"></div><div class="skeleton-card-lines"><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div>
+                </div>
                 <span class="sr-only">Cargando...</span>
             </div>
         </div>
@@ -52,6 +61,7 @@
                     <div class="navbar-nav ms-auto py-0 pe-4">
                         <a href="index.html" class="nav-item nav-link">Inicio</a>
                         <a href="contact.html" class="nav-item nav-link">Contacto</a>
+                        <a href="cart.html" class="nav-item nav-link cart-nav-link">Carrito <span class="cart-nav-count" data-cart-count hidden>0</span></a>
                     </div>
                     <a href="menu.html" class="btn btn-primary py-2 px-4">VER MENÚ</a>
                 </div>
@@ -697,14 +707,66 @@
                             <p class="fw-bold mb-1">Descripción:</p>
                             <p class="mb-3 fs-5" id="menuImageModalDesc"></p>
                             <h5 class="text-primary mb-0"><span class="fw-normal">Precio:</span> <span id="menuImageModalPrice" class="fw-bold"></span></h5>
+                            <button type="button" class="btn btn-primary py-2 px-4 mt-4" data-modal-add>
+                                <i class="fa fa-cart-plus me-2" aria-hidden="true"></i>Agregar al carrito
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    <!-- Cart Start -->
+    <button type="button" class="cart-fab" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas" aria-label="Abrir carrito de compras">
+        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+        <span class="cart-fab-count" data-cart-count hidden>0</span>
+    </button>
+
+    <div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="fa fa-shopping-cart text-primary me-2" aria-hidden="true"></i>Tu pedido</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column" data-cart-root>
+            <div class="cart-empty text-center my-auto" data-cart-empty>
+                <i class="fa fa-shopping-basket fa-3x text-primary mb-3" aria-hidden="true"></i>
+                <p class="fw-bold mb-1">Tu carrito está vacío</p>
+                <p class="small text-muted mb-0">Agrega productos con el botón <strong>Agregar</strong> del menú.</p>
+            </div>
+            <div class="cart-content d-none" data-cart-content>
+                <div class="cart-items" data-cart-items></div>
+                <div class="cart-summary mt-auto">
+                    <div class="cart-total-row">
+                        <span>Total</span>
+                        <strong data-cart-total></strong>
+                    </div>
+                    <p class="cart-total-secondary mb-2" data-cart-total-secondary></p>
+                    <p class="cart-rate-note mb-3" data-cart-rate-note></p>
+                    <p class="fw-bold mb-2 small">Tipo de pedido</p>
+                    <div class="cart-delivery-options mb-2" role="group" aria-label="Tipo de pedido">
+                        <button type="button" class="cart-delivery-btn active" data-cart-delivery="delivery" aria-pressed="true">
+                            <i class="fa fa-motorcycle me-2" aria-hidden="true"></i>Delivery
+                        </button>
+                        <button type="button" class="cart-delivery-btn" data-cart-delivery="pickup" aria-pressed="false">
+                            <i class="fa fa-store me-2" aria-hidden="true"></i>Para recoger
+                        </button>
+                    </div>
+                    <p class="cart-delivery-note mb-3" data-cart-delivery-note><i class="fa fa-info-circle me-1" aria-hidden="true"></i>El delivery tiene un costo adicional.</p>
+                    <label class="form-label fw-bold mb-1" for="cartNote">Nota para el pedido (opcional)</label>
+                    <textarea class="form-control" id="cartNote" data-cart-note rows="2" maxlength="240" placeholder="Ej: sin cebolla, salsa aparte..."></textarea>
+                    <button type="button" class="btn btn-primary w-100 py-3 mt-3" data-cart-whatsapp>
+                        <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Pedir por WhatsApp
+                    </button>
+                    <button type="button" class="btn btn-link text-danger w-100 mt-1 cart-clear" data-cart-clear>Vaciar carrito</button>
+                    <a href="cart.html" class="cart-full-link">Ver carrito completo <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Cart End -->
+
     <!-- JavaScript Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="lib/wow/wow.min.js"></script>
 
     <!-- Template Javascript -->
